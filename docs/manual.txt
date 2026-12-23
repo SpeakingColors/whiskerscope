@@ -53,6 +53,12 @@ Drag any edge or corner to resize; the shape stays the same (25 % to 250 %). Dou
 
 On the right: level bars for left and right (IN and OUT on the Shapes page) with peak and RMS readouts, crest factor, a held peak (Peak reset clears it) and the CLIP light. Metering and RMS length choose how they react. Below them are correlation, width, balance, mono loss and the Mono safe verdict. These are monitors, not certified meters.
 
+# About and updates
+- The About & Support window has two buttons for updates and the source code.
+- Open Studio 87 Gear Updater: opens Studio 87 Gear Updater to check this plugin for updates. Nothing is sent anywhere. If it is not installed, the GitHub page opens instead and a one-line note tells you so.
+- Open on GitHub: opens this plugin's home page on GitHub in your browser. Nothing is sent by the plugin.
+- Get Studio 87 Gear Updater from github.com/SpeakingColors/gearupdater/releases.
+
 # Recommendations
 
 - Match shapes with the same kind of material: a lead against a lead, a full mix against a full mix.
