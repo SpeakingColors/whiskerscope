@@ -5,6 +5,7 @@
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <BinaryData.h>
 #include <map>
+#include "WoodData.h"
 #include "Params.h"
 #include "whiskerscope/Engine.h"
 
@@ -61,24 +62,20 @@ inline juce::String fmtDb (double v) { return (v > 0 ? "+" : "") + juce::String 
 inline juce::String noteOf (double f) { return juce::String (ws::noteName (f)); }
 
 //==============================================================================
-// The PurrOne wood: dark #3d2210, warm #7b4a26 at 40 percent, mid #5a3419 at 75 percent, fixed seed vertical grain, thin black edge.
-// (Same recipe as catui::drawWood in the cat-ui repo; kept here because that repo ships headers only.)
-inline void drawWood (juce::Graphics& g, juce::Rectangle<int> r)
+// The Studio 87 walnut from cat-ui (WoodData.h): one image per cheek, stretched, thin black edge.
+inline void drawWood (juce::Graphics& g, juce::Rectangle<int> r, bool left)
 {
-    g.setColour (juce::Colour (0xff3d2210)); g.fillRect (r);
-    juce::Random rnd (87); int x = r.getX();
-    while (x < r.getRight())
-    {
-        const int w = 1 + rnd.nextInt (3); const bool warm = rnd.nextBool();
-        g.setColour (warm ? juce::Colour (0xff7b4a26).withAlpha (0.4f) : juce::Colour (0xff5a3419).withAlpha (0.75f));
-        g.fillRect (x, r.getY(), std::min (w, r.getRight() - x), r.getHeight()); x += w + rnd.nextInt (3);
-    }
+    static const juce::Image imgL = juce::ImageFileFormat::loadFrom (catui::woodData::left, (size_t) catui::woodData::leftSize);
+    static const juce::Image imgR = juce::ImageFileFormat::loadFrom (catui::woodData::right, (size_t) catui::woodData::rightSize);
+    const juce::Image& img = left ? imgL : imgR;
+    if (img.isValid()) g.drawImage (img, r.toFloat(), juce::RectanglePlacement::stretchToFit);
+    else { g.setColour (juce::Colour (0xff4a2d17)); g.fillRect (r); }
     g.setColour (juce::Colours::black.withAlpha (0.7f)); g.drawRect (r, 1);
 }
 inline void drawWoodCheeks (juce::Graphics& g, juce::Rectangle<int> bounds, int cheek)
 {
     const auto l = bounds.removeFromLeft (cheek).withTrimmedLeft (0), r = bounds.removeFromRight (cheek);
-    drawWood (g, l); drawWood (g, r);
+    drawWood (g, l, true); drawWood (g, r, false);
     g.setGradientFill (juce::ColourGradient (juce::Colours::black.withAlpha (0.0f), (float) l.getRight() - 8, 0, juce::Colours::black.withAlpha (0.6f), (float) l.getRight(), 0, false)); g.fillRect (l.getRight() - 8, l.getY(), 8, l.getHeight());
     g.setGradientFill (juce::ColourGradient (juce::Colours::black.withAlpha (0.6f), (float) r.getX(), 0, juce::Colours::black.withAlpha (0.0f), (float) r.getX() + 8, 0, false)); g.fillRect (r.getX(), r.getY(), 8, r.getHeight());
 }
