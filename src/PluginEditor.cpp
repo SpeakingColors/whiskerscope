@@ -5,7 +5,7 @@
 #include "catui/RenderGate.h"
 
 #ifndef WS_VERSION
- #define WS_VERSION "0.3.1"
+ #define WS_VERSION "0.3.2"
 #endif
 
 using APVTS = juce::AudioProcessorValueTreeState;
